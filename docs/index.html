@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharon Nancy Ruth V.J Portfolio</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #58666f;
+      --paper: #f7f3ec;
+      --panel: #ffffff;
+      --line: #d9d0c3;
+      --teal: #0e7c78;
+      --amber: #d38b2d;
+      --brick: #a94832;
+      --shadow: 0 18px 45px rgba(23, 32, 38, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px clamp(18px, 5vw, 72px);
+      background: rgba(247, 243, 236, 0.92);
+      border-bottom: 1px solid rgba(217, 208, 195, 0.75);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(14, 124, 120, 0.09);
+      color: var(--teal);
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      background:
+        linear-gradient(90deg, rgba(10, 17, 21, 0.88) 0%, rgba(10, 17, 21, 0.66) 43%, rgba(10, 17, 21, 0.18) 100%),
+        url("portfolio-banner.png") center / cover no-repeat;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 84px 0 58px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #f2c47e;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 6px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .band {
+      padding: clamp(52px, 8vw, 92px) clamp(18px, 5vw, 72px);
+    }
+
+    .band.alt {
+      background: #fffaf2;
+      border-block: 1px solid rgba(217, 208, 195, 0.72);
+    }
+
+    .section {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .statement {
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .statement p {
+      margin: 0 0 16px;
+    }
+
+    .statement p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-info {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .label {
+      display: block;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .value {
+      display: block;
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 230px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(23, 32, 38, 0.08);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--brick);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .timeline-item time {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .certificate-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .certificate-preview {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(23, 32, 38, 0.08);
+    }
+
+    .certificate-preview img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .resume-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .resume-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .resume-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(217, 208, 195, 0.9);
+    }
+
+    .skill {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: #0f3433;
+      background: rgba(14, 124, 120, 0.12);
+      border: 1px solid rgba(14, 124, 120, 0.22);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-panel {
+      padding: 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .contact-panel p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-list a,
+    .contact-list span {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 28px clamp(18px, 5vw, 72px);
+      color: var(--muted);
+      background: #efe7dc;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .site-nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .section-head,
+      .about-grid,
+      .certificate-wrap,
+      .resume-panel,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 82vh;
+        background:
+          linear-gradient(180deg, rgba(10, 17, 21, 0.86) 0%, rgba(10, 17, 21, 0.72) 58%, rgba(10, 17, 21, 0.38) 100%),
+          url("portfolio-banner.png") center / cover no-repeat;
+      }
+    }
+
+    @media print {
+      .site-nav,
+      .hero-actions {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        color: var(--ink);
+        background: #ffffff;
+      }
+
+      .hero-inner {
+        padding: 32px 0;
+      }
+
+      .band {
+        padding: 28px 0;
+      }
+
+      body {
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="#top">Sharon Nancy Ruth V.J</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#education">Education</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#resume">Resume</a>
+      <a href="#freelance">Freelancing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">Software Engineer and Front-End Developer Portfolio</p>
+      <h1>Sharon Nancy Ruth V.J Portfolio</h1>
+      <p class="hero-copy">
+        Experienced Software Engineer with 7+ years in WordPress, AWS deployment,
+        and website optimization, now upskilling in modern front-end technologies.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#works">View Works</a>
+        <a class="button secondary" href="#contact">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band" id="about">
+      <div class="section">
+        <div class="section-head">
+          <h2>About Me</h2>
+          <p class="lead">
+            A focused introduction combining professional experience, education,
+            project work, certificates, and freelancing services.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="statement">
+            <p>
+              My name is <strong>Sharon Nancy Ruth V.J</strong>. I am a Software Engineer
+              with experience in WordPress customization, AWS deployment, website optimization,
+              client delivery, and project coordination.
+            </p>
+            <p>
+              After a planned maternity career break, I am upskilling in HTML, CSS,
+              JavaScript, and React while preparing to return to work as a Front-End Developer.
+              This portfolio includes my education, selected work, resume, and freelance services.
+            </p>
+          </article>
+          <aside class="quick-info" aria-label="Quick profile details">
+            <div class="info-item">
+              <span class="label">Education</span>
+              <span class="value">MCA and BSc Computer Science</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Location</span>
+              <span class="value">Chennai</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Available For</span>
+              <span class="value">Front-End and WordPress Projects</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="works">
+      <div class="section">
+        <div class="section-head">
+          <h2>My Works</h2>
+          <p class="lead">
+            A selection of professional, course, and freelance-style projects from my
+            software engineering and front-end development journey.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <strong>Professional Work</strong>
+            <h3>Client and Organizational Websites</h3>
+            <p>
+              Worked on websites including Bibles for America Blog, Church in St. Louis,
+              Church in Orange, Church in Thousand Oaks, and Bibles for Australia Blog.
+            </p>
+          </article>
+          <article class="card">
+            <strong>Portfolio Project</strong>
+            <h3>Sheryl's Gallery</h3>
+            <p>
+              Created a fully responsive gallery website using the free version of Elementor,
+              showing creative layout skills without relying on premium tools.
+            </p>
+          </article>
+          <article class="card">
+            <strong>Course Practice</strong>
+            <h3>Front-End Replication Work</h3>
+            <p>
+              Built a personal portfolio website and replicated a website design as part of
+              front-end development learning in HTML, CSS, JavaScript, and React.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="education">
+      <div class="section">
+        <div class="section-head">
+          <h2>Education</h2>
+          <p class="lead">
+            My academic background in computer applications and computer science.
+          </p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <time>2013 - 2016</time>
+            <div>
+              <h3>Master of Computer Application (MCA)</h3>
+              <p>
+                Madras Christian College. Completed postgraduate studies in computer applications.
+              </p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <time>2010 - 2013</time>
+            <div>
+              <h3>Bachelor of Computer Science (BSc)</h3>
+              <p>
+                Asan Memorial College of Arts and Science. Built a foundation in computer science.
+              </p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <time>2024 - Present</time>
+            <div>
+              <h3>Front-End Upskilling</h3>
+              <p>
+                Currently strengthening HTML, CSS, JavaScript, and React skills through
+                portfolio work and website replication practice.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="certificate">
+      <div class="section">
+        <div class="section-head">
+          <h2>Certificate</h2>
+          <p class="lead">
+            Include your certificate title, issuing organization, completion date, and the skills
+            gained from it.
+          </p>
+        </div>
+        <div class="certificate-wrap">
+          <article class="statement">
+            <p>
+              <strong>Certificate Name:</strong> Advanced Training in Web Designing and Web Application Development
+            </p>
+            <p>
+              <strong>Issued By:</strong> Accord info Matrix
+            </p>
+            <p>
+              <strong>Completed:</strong> 28/04/2026
+            </p>
+            <p>
+              Completed advanced training covering HTML, CSS, JavaScript, DOM, and React JS,
+              supporting my current front-end development and freelance website work.
+            </p>
+          </article>
+          <div class="certificate-preview">
+            <img src="certificate.jpg" alt="Certificate for Advanced Training in Web Designing and Web Application Development">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="resume">
+      <div class="section">
+        <div class="section-head">
+          <h2>Resume</h2>
+          <p class="lead">
+            My resume summarizes my software engineering background, technical skills,
+            work experience, projects, and education.
+          </p>
+        </div>
+        <div class="resume-panel">
+          <article class="statement">
+            <p>
+              <strong>Professional Summary:</strong> Experienced Software Engineer with 7+ years
+              of experience in WordPress, AWS deployment, and website optimization.
+              Currently upskilling in modern front-end technologies and seeking opportunities
+              to return as a Front-End Developer.
+            </p>
+            <p>
+              <a class="button" href="Sharon Nancy Ruth-cv-new.docx">Download Resume</a>
+            </p>
+          </article>
+          <aside class="info-item">
+            <span class="label">Resume Highlights</span>
+            <ul class="resume-list">
+              <li>Software Engineer at BeyondFinity Engineering, Chennai</li>
+              <li>WordPress theme development, customization, and maintenance</li>
+              <li>AWS S3, CloudFront, SES, cPanel, Cloudflare, and Namecheap</li>
+              <li>Delivery lead experience using Trello and Slack</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="freelance">
+      <div class="section">
+        <div class="section-head">
+          <h2>Freelancing Work</h2>
+          <p class="lead">
+            Present your services clearly so clients can understand what you do and how you help.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <strong>Service</strong>
+            <h3>Design and Editing</h3>
+            <p>
+              WordPress website customization, responsive page setup, Elementor gallery work,
+              and front-end layout improvements.
+            </p>
+          </article>
+          <article class="card">
+            <strong>Service</strong>
+            <h3>Website Maintenance</h3>
+            <p>
+              Website updates, content edits, cross-browser checks, optimization support,
+              DNS coordination, and deployment assistance.
+            </p>
+          </article>
+          <article class="card">
+            <strong>Service</strong>
+            <h3>Front-End Projects</h3>
+            <p>
+              Portfolio websites, HTML/CSS/JavaScript pages, React learning projects,
+              and responsive design replication.
+            </p>
+          </article>
+        </div>
+        <div class="skills" aria-label="Skills">
+          <span class="skill">Communication</span>
+          <span class="skill">WordPress</span>
+          <span class="skill">HTML/CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">AWS</span>
+          <span class="skill">Client Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="contact">
+      <div class="section contact">
+        <div>
+          <h2>Contact</h2>
+          <p class="lead">
+            Add your email, phone number, LinkedIn, GitHub, or freelancing profile so people can reach you.
+          </p>
+        </div>
+        <address class="contact-panel">
+          <strong>Let us work together</strong>
+          <p>
+            I am open to front-end development, WordPress customization, website maintenance,
+            and freelance client projects.
+          </p>
+          <div class="contact-list">
+            <a href="mailto:sharonnov56@gmail.com">sharonnov56@gmail.com</a>
+            <a href="tel:+919940290388">+91 9940290388</a>
+            <a href="https://www.linkedin.com/in/sharon-nancy-7b5a37186/">LinkedIn Profile</a>
+            <a href="https://github.com/SharonNancy">GitHub Profile</a>
+          </div>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Sharon Nancy Ruth V.J. Portfolio, works, education, certificates, resume, and freelancing.</span>
+  </footer>
+</body>
+</html>
