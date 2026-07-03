@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sharon Nancy Ruth V.J Portfolio</title>
+  <title>Sharon Nancy Ruth V.J | Portfolio</title>
   <style>
     :root {
-      --ink: #172026;
-      --muted: #58666f;
-      --paper: #f7f3ec;
+      --bg: #f5f2eb;
+      --ink: #121820;
+      --muted: #5e6a72;
       --panel: #ffffff;
-      --line: #d9d0c3;
-      --teal: #0e7c78;
-      --amber: #d38b2d;
-      --brick: #a94832;
-      --shadow: 0 18px 45px rgba(23, 32, 38, 0.13);
+      --line: #ded7cc;
+      --navy: #111b2b;
+      --teal: #127c7a;
+      --gold: #c89235;
+      --rose: #a95147;
+      --soft: #eaf4f1;
+      --shadow: 0 22px 70px rgba(17, 27, 43, 0.12);
+      --radius: 8px;
     }
 
     * {
@@ -28,9 +31,11 @@
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background:
+        radial-gradient(circle at top left, rgba(18, 124, 122, 0.10), transparent 32rem),
+        linear-gradient(180deg, #fbf8f1 0%, var(--bg) 48%, #ffffff 100%);
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     a {
@@ -38,84 +43,130 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .site-nav {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
       padding: 14px clamp(18px, 5vw, 72px);
-      background: rgba(247, 243, 236, 0.92);
-      border-bottom: 1px solid rgba(217, 208, 195, 0.75);
-      backdrop-filter: blur(12px);
+      background: rgba(245, 242, 235, 0.84);
+      border-bottom: 1px solid rgba(222, 215, 204, 0.82);
+      backdrop-filter: blur(16px);
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
-      letter-spacing: 0;
       white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #ffffff;
+      background: var(--navy);
+      border-radius: 50%;
+      font-size: 13px;
+      letter-spacing: 0;
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 6px;
-      font-size: 14px;
+      gap: 5px;
       color: var(--muted);
+      font-size: 14px;
     }
 
     .nav-links a {
       padding: 8px 10px;
-      border-radius: 6px;
+      border-radius: 999px;
+      transition: color 180ms ease, background 180ms ease;
     }
 
     .nav-links a:hover {
-      background: rgba(14, 124, 120, 0.09);
-      color: var(--teal);
+      color: var(--ink);
+      background: rgba(18, 124, 122, 0.10);
     }
 
     .hero {
-      min-height: 86vh;
-      display: grid;
-      align-items: end;
       position: relative;
+      min-height: 92vh;
       overflow: hidden;
       color: #ffffff;
       background:
-        linear-gradient(90deg, rgba(10, 17, 21, 0.88) 0%, rgba(10, 17, 21, 0.66) 43%, rgba(10, 17, 21, 0.18) 100%),
+        linear-gradient(90deg, rgba(10, 17, 27, 0.94) 0%, rgba(10, 17, 27, 0.78) 45%, rgba(10, 17, 27, 0.18) 100%),
         url("portfolio-banner.png") center / cover no-repeat;
     }
 
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 32%;
+      background: linear-gradient(180deg, transparent, rgba(245, 242, 235, 0.98));
+      pointer-events: none;
+    }
+
     .hero-inner {
-      width: min(1120px, calc(100% - 36px));
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 36px));
       margin: 0 auto;
-      padding: 84px 0 58px;
+      padding: 128px 0 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(310px, 0.85fr);
+      gap: clamp(28px, 6vw, 76px);
+      align-items: end;
     }
 
     .eyebrow {
-      margin: 0 0 16px;
-      color: #f2c47e;
-      font-size: 14px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: #f1c77a;
+      font-size: 13px;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: currentColor;
+    }
+
     h1 {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0;
-      font-size: clamp(42px, 8vw, 86px);
-      line-height: 0.96;
+      font-size: clamp(44px, 8vw, 90px);
+      line-height: 0.95;
       letter-spacing: 0;
     }
 
     .hero-copy {
-      max-width: 650px;
-      margin: 22px 0 0;
-      color: rgba(255, 255, 255, 0.86);
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.84);
       font-size: clamp(17px, 2vw, 21px);
     }
 
@@ -123,53 +174,149 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 30px;
+      margin-top: 32px;
     }
 
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
+      min-height: 46px;
       padding: 0 18px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 6px;
-      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 800;
       background: #ffffff;
       color: var(--ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
     }
 
     .button.secondary {
       background: transparent;
       color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: none;
+    }
+
+    .hero-card {
+      padding: 24px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      animation: floatCard 7s ease-in-out infinite;
+    }
+
+    .hero-card span {
+      display: block;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .hero-card p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .chip,
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(18, 124, 122, 0.18);
+      border-radius: 999px;
+      color: #113b3a;
+      background: rgba(234, 244, 241, 0.92);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .metrics {
+      position: relative;
+      z-index: 2;
+      width: min(1160px, calc(100% - 36px));
+      margin: -46px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--navy);
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
     .band {
-      padding: clamp(52px, 8vw, 92px) clamp(18px, 5vw, 72px);
+      padding: clamp(64px, 8vw, 104px) clamp(18px, 5vw, 72px);
     }
 
     .band.alt {
-      background: #fffaf2;
-      border-block: 1px solid rgba(217, 208, 195, 0.72);
+      background: rgba(255, 255, 255, 0.62);
+      border-block: 1px solid rgba(222, 215, 204, 0.72);
     }
 
     .section {
-      width: min(1120px, 100%);
+      width: min(1160px, 100%);
       margin: 0 auto;
     }
 
     .section-head {
       display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 34px;
       align-items: end;
-      margin-bottom: 30px;
+      margin-bottom: 34px;
     }
 
     h2 {
       margin: 0;
-      font-size: clamp(30px, 4vw, 48px);
-      line-height: 1.04;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.02;
       letter-spacing: 0;
     }
 
@@ -179,26 +326,32 @@
       font-size: 17px;
     }
 
-    .about-grid {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
+      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
       gap: 24px;
       align-items: stretch;
     }
 
-    .statement {
-      padding: 30px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
+    .panel,
+    .card,
+    .timeline-item,
+    .contact-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(222, 215, 204, 0.86);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 42px rgba(17, 27, 43, 0.08);
     }
 
-    .statement p {
+    .panel {
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    .panel p {
       margin: 0 0 16px;
     }
 
-    .statement p:last-child {
+    .panel p:last-child {
       margin-bottom: 0;
     }
 
@@ -208,26 +361,27 @@
     }
 
     .info-item {
-      padding: 18px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      padding: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
 
     .label {
       display: block;
-      color: var(--teal);
-      font-size: 13px;
+      color: #f1c77a;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
     }
 
     .value {
       display: block;
-      margin-top: 6px;
+      margin-top: 7px;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .cards {
@@ -236,27 +390,51 @@
       gap: 18px;
     }
 
+    .cards.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .card {
-      min-height: 230px;
-      padding: 22px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 10px 28px rgba(23, 32, 38, 0.08);
+      min-height: 245px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      transform: scaleX(0.35);
+      transform-origin: left;
+      transition: transform 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(18, 124, 122, 0.32);
+      box-shadow: 0 22px 54px rgba(17, 27, 43, 0.13);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
     }
 
     .card strong {
       display: block;
       margin-bottom: 10px;
-      color: var(--brick);
-      font-size: 14px;
+      color: var(--rose);
+      font-size: 13px;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
     }
 
     .card h3 {
       margin: 0 0 12px;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.18;
     }
 
@@ -265,9 +443,18 @@
       color: var(--muted);
     }
 
+    .card-link {
+      display: inline-flex;
+      margin-top: 18px;
+      color: var(--teal);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .timeline {
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .timeline-item {
@@ -275,9 +462,6 @@
       grid-template-columns: 180px minmax(0, 1fr);
       gap: 18px;
       padding: 22px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
     }
 
     .timeline-item time {
@@ -286,8 +470,8 @@
     }
 
     .timeline-item h3 {
-      margin: 0 0 8px;
-      font-size: 22px;
+      margin: 0 0 6px;
+      font-size: 21px;
     }
 
     .timeline-item p {
@@ -295,45 +479,30 @@
       color: var(--muted);
     }
 
-    .certificate-wrap {
+    .certificate-wrap,
+    .resume-panel,
+    .contact {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
-      gap: 22px;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+      gap: 24px;
       align-items: stretch;
     }
 
     .certificate-preview {
-      min-height: 280px;
       display: grid;
       place-items: center;
       padding: 12px;
-      background: #ffffff;
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(23, 32, 38, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
 
     .certificate-preview img {
       width: 100%;
-      max-height: 520px;
+      max-height: 540px;
       object-fit: contain;
       border-radius: 6px;
-      display: block;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .resume-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-      gap: 22px;
-      align-items: stretch;
     }
 
     .resume-list {
@@ -345,31 +514,20 @@
     }
 
     .resume-list li {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(217, 208, 195, 0.9);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(222, 215, 204, 0.9);
     }
 
-    .skill {
-      padding: 8px 11px;
-      border-radius: 999px;
-      color: #0f3433;
-      background: rgba(14, 124, 120, 0.12);
-      border: 1px solid rgba(14, 124, 120, 0.22);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .contact {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-      gap: 24px;
-      align-items: stretch;
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     .contact-panel {
       padding: 30px;
-      border-radius: 8px;
-      background: var(--ink);
+      background: var(--navy);
       color: #ffffff;
     }
 
@@ -379,27 +537,100 @@
 
     .contact-list {
       display: grid;
-      gap: 12px;
+      gap: 10px;
       margin-top: 22px;
     }
 
-    .contact-list a,
-    .contact-list span {
-      display: block;
-      padding: 14px 0;
+    .contact-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       overflow-wrap: anywhere;
     }
 
+    .contact-list a::after {
+      content: "Open";
+      color: #f1c77a;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
     footer {
-      padding: 28px clamp(18px, 5vw, 72px);
+      padding: 30px clamp(18px, 5vw, 72px);
       color: var(--muted);
-      background: #efe7dc;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
       text-align: center;
       font-size: 14px;
     }
 
-    @media (max-width: 820px) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .split,
+      .certificate-wrap,
+      .resume-panel,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics,
+      .cards,
+      .cards.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-inner {
+        padding-top: 104px;
+      }
+    }
+
+    @media (max-width: 680px) {
       .site-nav {
         align-items: flex-start;
         flex-direction: column;
@@ -409,109 +640,135 @@
         justify-content: flex-start;
       }
 
-      .section-head,
-      .about-grid,
-      .certificate-wrap,
-      .resume-panel,
-      .contact {
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(180deg, rgba(10, 17, 27, 0.90) 0%, rgba(10, 17, 27, 0.72) 70%, rgba(10, 17, 27, 0.36) 100%),
+          url("portfolio-banner.png") center / cover no-repeat;
+      }
+
+      .hero-inner {
+        padding: 82px 0 76px;
+      }
+
+      .metrics,
+      .cards,
+      .cards.four {
         grid-template-columns: 1fr;
       }
 
-      .cards {
-        grid-template-columns: 1fr;
+      .metrics {
+        margin-top: 0;
+        border-radius: 0;
+        width: 100%;
       }
 
       .timeline-item {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        min-height: 82vh;
-        background:
-          linear-gradient(180deg, rgba(10, 17, 21, 0.86) 0%, rgba(10, 17, 21, 0.72) 58%, rgba(10, 17, 21, 0.38) 100%),
-          url("portfolio-banner.png") center / cover no-repeat;
-      }
-    }
-
-    @media print {
-      .site-nav,
-      .hero-actions {
-        display: none;
+      .contact-list a {
+        display: block;
       }
 
-      .hero {
-        min-height: auto;
-        color: var(--ink);
-        background: #ffffff;
-      }
-
-      .hero-inner {
-        padding: 32px 0;
-      }
-
-      .band {
-        padding: 28px 0;
-      }
-
-      body {
-        background: #ffffff;
+      .contact-list a::after {
+        display: block;
+        margin-top: 4px;
       }
     }
   </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
-    <a class="brand" href="#top">Sharon Nancy Ruth V.J</a>
+    <a class="brand" href="#top"><span class="brand-mark">SN</span> Sharon Nancy Ruth V.J</a>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#education">Education</a>
+      <a href="#works">Work</a>
+      <a href="#services">Services</a>
       <a href="#certificate">Certificate</a>
       <a href="#resume">Resume</a>
-      <a href="#freelance">Freelancing</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
     <div class="hero-inner">
-      <p class="eyebrow">Software Engineer and Front-End Developer Portfolio</p>
-      <h1>Sharon Nancy Ruth V.J Portfolio</h1>
-      <p class="hero-copy">
-        Experienced Software Engineer with 7+ years in WordPress, AWS deployment,
-        and website optimization, now upskilling in modern front-end technologies.
-      </p>
-      <div class="hero-actions">
-        <a class="button" href="#works">View Works</a>
-        <a class="button secondary" href="#contact">Contact Me</a>
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Software Engineer and Front-End Developer</p>
+          <h1>Building responsive websites with practical delivery experience.</h1>
+          <p class="hero-copy">
+            I bring 7+ years of WordPress, AWS deployment, website optimization, and client
+            delivery experience, now focused on modern front-end development with HTML, CSS,
+            JavaScript, DOM, and React JS.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#works">View My Work</a>
+            <a class="button secondary" href="#contact">Discuss a Project</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal">
+          <span>Return-to-work focus</span>
+          <strong>Front-end development, WordPress support, and website maintenance.</strong>
+          <p>
+            After a planned maternity break for family commitments, I am sharpening my front-end
+            skills and preparing for hands-on development opportunities.
+          </p>
+          <div class="chips">
+            <span class="chip">WordPress</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">React JS</span>
+            <span class="chip">AWS</span>
+          </div>
+        </aside>
       </div>
     </div>
   </header>
 
+  <section class="metrics" aria-label="Career highlights">
+    <div class="metric reveal">
+      <strong>7+</strong>
+      <span>Years software engineering experience</span>
+    </div>
+    <div class="metric reveal">
+      <strong>5+</strong>
+      <span>Client and organizational websites supported</span>
+    </div>
+    <div class="metric reveal">
+      <strong>2026</strong>
+      <span>Certified in web design and application development</span>
+    </div>
+    <div class="metric reveal">
+      <strong>4</strong>
+      <span>Core front-end skills in active practice</span>
+    </div>
+  </section>
+
   <main>
     <section class="band" id="about">
       <div class="section">
-        <div class="section-head">
-          <h2>About Me</h2>
+        <div class="section-head reveal">
+          <h2>Business delivery experience with a front-end focus.</h2>
           <p class="lead">
-            A focused introduction combining professional experience, education,
-            project work, certificates, and freelancing services.
+            My background combines WordPress customization, technical coordination, website
+            maintenance, hosting support, and modern front-end learning.
           </p>
         </div>
-        <div class="about-grid">
-          <article class="statement">
+        <div class="split">
+          <article class="panel reveal">
             <p>
-              My name is <strong>Sharon Nancy Ruth V.J</strong>. I am a Software Engineer
-              with experience in WordPress customization, AWS deployment, website optimization,
-              client delivery, and project coordination.
+              I am <strong>Sharon Nancy Ruth V.J</strong>, a Software Engineer based in Chennai.
+              My experience includes WordPress theme customization, responsive website work,
+              AWS deployment support, website optimization, DNS coordination, and delivery
+              planning with Trello and Slack.
             </p>
             <p>
-              After a planned maternity career break, I am upskilling in HTML, CSS,
-              JavaScript, and React while preparing to return to work as a Front-End Developer.
-              This portfolio includes my education, selected work, resume, and freelance services.
+              During my planned maternity break for family commitments, I continued upskilling
+              through HTML, CSS, JavaScript, DOM, and React JS practice. I am now preparing to
+              return to work as a Front-End Developer and also take on focused freelance website tasks.
             </p>
           </article>
-          <aside class="quick-info" aria-label="Quick profile details">
+          <aside class="quick-info reveal" aria-label="Quick profile details">
             <div class="info-item">
               <span class="label">Education</span>
               <span class="value">MCA and BSc Computer Science</span>
@@ -531,140 +788,183 @@
 
     <section class="band alt" id="works">
       <div class="section">
-        <div class="section-head">
-          <h2>My Works</h2>
+        <div class="section-head reveal">
+          <h2>Selected work and demo projects.</h2>
           <p class="lead">
-            A selection of professional, course, and freelance-style projects from my
-            software engineering and front-end development journey.
+            A growing showcase of professional website experience, return-to-work practice,
+            and front-end development projects.
           </p>
         </div>
-        <div class="cards">
-          <article class="card">
+        <div class="cards four">
+          <article class="card reveal">
             <strong>Professional Work</strong>
             <h3>Client and Organizational Websites</h3>
             <p>
-              Worked on websites including Bibles for America Blog, Church in St. Louis,
+              Supported websites including Bibles for America Blog, Church in St. Louis,
               Church in Orange, Church in Thousand Oaks, and Bibles for Australia Blog.
             </p>
           </article>
-          <article class="card">
-            <strong>Portfolio Project</strong>
-            <h3>Sheryl's Gallery</h3>
+          <article class="card reveal">
+            <strong>Demo Site 01</strong>
+            <h3>Front-End Demo Website</h3>
             <p>
-              Created a fully responsive gallery website using the free version of Elementor,
-              showing creative layout skills without relying on premium tools.
+              A responsive website project focused on clean layout, front-end structure,
+              and practical user experience.
             </p>
+            <span class="card-link">Coming Soon</span>
           </article>
-          <article class="card">
-            <strong>Course Practice</strong>
-            <h3>Front-End Replication Work</h3>
+          <article class="card reveal">
+            <strong>Demo Site 02</strong>
+            <h3>Second Demo Website</h3>
             <p>
-              Built a personal portfolio website and replicated a website design as part of
-              front-end development learning in HTML, CSS, JavaScript, and React.
+              A second practice project built to strengthen responsive design,
+              JavaScript interaction, and modern front-end workflow.
+            </p>
+            <span class="card-link">Coming Soon</span>
+          </article>
+          <article class="card reveal">
+            <strong>Front-End Practice</strong>
+            <h3>Portfolio and Website Replication</h3>
+            <p>
+              Built a personal portfolio and practiced responsive front-end layouts using
+              HTML, CSS, JavaScript, DOM, and React JS.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band" id="education">
+    <section class="band" id="services">
       <div class="section">
-        <div class="section-head">
-          <h2>Education</h2>
+        <div class="section-head reveal">
+          <h2>Freelance and support services.</h2>
           <p class="lead">
-            My academic background in computer applications and computer science.
+            Clear, practical website support for small businesses, professionals, and teams
+            that need reliable execution.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <strong>01</strong>
+            <h3>WordPress Customization</h3>
+            <p>
+              Theme customization, Elementor-friendly page updates, responsive layout work,
+              and website content changes.
+            </p>
+          </article>
+          <article class="card reveal">
+            <strong>02</strong>
+            <h3>Website Maintenance</h3>
+            <p>
+              Content edits, cross-browser checks, optimization support, deployment help,
+              cPanel tasks, DNS coordination, and hosting support.
+            </p>
+          </article>
+          <article class="card reveal">
+            <strong>03</strong>
+            <h3>Front-End Development</h3>
+            <p>
+              Portfolio pages, landing pages, HTML/CSS/JavaScript interfaces, React JS practice
+              projects, and responsive design replication.
+            </p>
+          </article>
+        </div>
+        <div class="skills reveal" aria-label="Skills">
+          <span class="skill">Communication</span>
+          <span class="skill">WordPress</span>
+          <span class="skill">HTML/CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">DOM</span>
+          <span class="skill">React JS</span>
+          <span class="skill">AWS</span>
+          <span class="skill">Client Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="education">
+      <div class="section">
+        <div class="section-head reveal">
+          <h2>Education and upskilling.</h2>
+          <p class="lead">
+            Computer science education supported by ongoing front-end practice and certification.
           </p>
         </div>
         <div class="timeline">
-          <article class="timeline-item">
+          <article class="timeline-item reveal">
             <time>2013 - 2016</time>
             <div>
               <h3>Master of Computer Application (MCA)</h3>
-              <p>
-                Madras Christian College. Completed postgraduate studies in computer applications.
-              </p>
+              <p>Madras Christian College. Completed postgraduate studies in computer applications.</p>
             </div>
           </article>
-          <article class="timeline-item">
+          <article class="timeline-item reveal">
             <time>2010 - 2013</time>
             <div>
               <h3>Bachelor of Computer Science (BSc)</h3>
-              <p>
-                Asan Memorial College of Arts and Science. Built a foundation in computer science.
-              </p>
+              <p>Asan Memorial College of Arts and Science. Built a foundation in computer science.</p>
             </div>
           </article>
-          <article class="timeline-item">
+          <article class="timeline-item reveal">
             <time>2024 - Present</time>
             <div>
               <h3>Front-End Upskilling</h3>
-              <p>
-                Currently strengthening HTML, CSS, JavaScript, and React skills through
-                portfolio work and website replication practice.
-              </p>
+              <p>Strengthening HTML, CSS, JavaScript, DOM, and React JS through portfolio and demo work.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band alt" id="certificate">
+    <section class="band" id="certificate">
       <div class="section">
-        <div class="section-head">
-          <h2>Certificate</h2>
+        <div class="section-head reveal">
+          <h2>Certificate and proof of learning.</h2>
           <p class="lead">
-            Include your certificate title, issuing organization, completion date, and the skills
-            gained from it.
+            Training certificate for web designing and web application development.
           </p>
         </div>
         <div class="certificate-wrap">
-          <article class="statement">
+          <article class="panel reveal">
+            <p><strong>Certificate Name:</strong> Advanced Training in Web Designing and Web Application Development</p>
+            <p><strong>Issued By:</strong> Accord info Matrix</p>
+            <p><strong>Completed:</strong> 28/04/2026</p>
             <p>
-              <strong>Certificate Name:</strong> Advanced Training in Web Designing and Web Application Development
-            </p>
-            <p>
-              <strong>Issued By:</strong> Accord info Matrix
-            </p>
-            <p>
-              <strong>Completed:</strong> 28/04/2026
-            </p>
-            <p>
-              Completed advanced training covering HTML, CSS, JavaScript, DOM, and React JS,
-              supporting my current front-end development and freelance website work.
+              Covered HTML, CSS, JavaScript, DOM, and React JS, supporting my current
+              front-end development and freelance website work.
             </p>
           </article>
-          <div class="certificate-preview">
+          <div class="certificate-preview reveal">
             <img src="certificate.jpg" alt="Certificate for Advanced Training in Web Designing and Web Application Development">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="resume">
+    <section class="band alt" id="resume">
       <div class="section">
-        <div class="section-head">
-          <h2>Resume</h2>
+        <div class="section-head reveal">
+          <h2>Resume snapshot.</h2>
           <p class="lead">
-            My resume summarizes my software engineering background, technical skills,
-            work experience, projects, and education.
+            Download the full resume with experience, skills, projects, certification, and education.
           </p>
         </div>
         <div class="resume-panel">
-          <article class="statement">
+          <article class="panel reveal">
             <p>
-              <strong>Professional Summary:</strong> Experienced Software Engineer with 7+ years
-              of experience in WordPress, AWS deployment, and website optimization.
-              Currently upskilling in modern front-end technologies and seeking opportunities
-              to return as a Front-End Developer.
+              <strong>Professional Summary:</strong> 7+ years of experience in WordPress, AWS
+              deployment, website optimization, and client delivery, with a current focus on
+              front-end development and return-to-work readiness.
             </p>
             <p>
-              <a class="button" href="Sharon Nancy Ruth-cv-new.docx">Download Resume</a>
+              <a class="button" href="Sharon Nancy Ruth Resume Final.docx">Download Resume</a>
             </p>
           </article>
-          <aside class="info-item">
+          <aside class="panel reveal">
             <span class="label">Resume Highlights</span>
             <ul class="resume-list">
               <li>Software Engineer at BeyondFinity Engineering, Chennai</li>
+              <li>Planned maternity career break from May 2024 to present</li>
               <li>WordPress theme development, customization, and maintenance</li>
               <li>AWS S3, CloudFront, SES, cPanel, Cloudflare, and Namecheap</li>
               <li>Delivery lead experience using Trello and Slack</li>
@@ -674,66 +974,18 @@
       </div>
     </section>
 
-    <section class="band" id="freelance">
-      <div class="section">
-        <div class="section-head">
-          <h2>Freelancing Work</h2>
-          <p class="lead">
-            Present your services clearly so clients can understand what you do and how you help.
-          </p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <strong>Service</strong>
-            <h3>Design and Editing</h3>
-            <p>
-              WordPress website customization, responsive page setup, Elementor gallery work,
-              and front-end layout improvements.
-            </p>
-          </article>
-          <article class="card">
-            <strong>Service</strong>
-            <h3>Website Maintenance</h3>
-            <p>
-              Website updates, content edits, cross-browser checks, optimization support,
-              DNS coordination, and deployment assistance.
-            </p>
-          </article>
-          <article class="card">
-            <strong>Service</strong>
-            <h3>Front-End Projects</h3>
-            <p>
-              Portfolio websites, HTML/CSS/JavaScript pages, React learning projects,
-              and responsive design replication.
-            </p>
-          </article>
-        </div>
-        <div class="skills" aria-label="Skills">
-          <span class="skill">Communication</span>
-          <span class="skill">WordPress</span>
-          <span class="skill">HTML/CSS</span>
-          <span class="skill">JavaScript</span>
-          <span class="skill">React</span>
-          <span class="skill">AWS</span>
-          <span class="skill">Client Delivery</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="band alt" id="contact">
+    <section class="band" id="contact">
       <div class="section contact">
-        <div>
-          <h2>Contact</h2>
+        <div class="reveal">
+          <h2>Let us build something practical.</h2>
           <p class="lead">
-            Add your email, phone number, LinkedIn, GitHub, or freelancing profile so people can reach you.
-          </p>
-        </div>
-        <address class="contact-panel">
-          <strong>Let us work together</strong>
-          <p>
-            I am open to front-end development, WordPress customization, website maintenance,
+            For front-end development, WordPress customization, website maintenance,
             and freelance client projects.
           </p>
+        </div>
+        <address class="contact-panel reveal">
+          <strong>Contact Sharon</strong>
+          <p>Available for practical website support, front-end work, and collaboration.</p>
           <div class="contact-list">
             <a href="mailto:sharonnov56@gmail.com">sharonnov56@gmail.com</a>
             <a href="tel:+919940290388">+91 9940290388</a>
@@ -746,7 +998,26 @@
   </main>
 
   <footer>
-    <span>© 2026 Sharon Nancy Ruth V.J. Portfolio, works, education, certificates, resume, and freelancing.</span>
+    <span>© 2026 Sharon Nancy Ruth V.J. Portfolio, work, services, certificate, resume, and contact.</span>
   </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
 </body>
 </html>
